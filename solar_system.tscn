@@ -1,0 +1,167 @@
+[gd_scene load_steps=13 format=3 uid="uid://d3siuhbelc5h7"]
+
+[ext_resource type="Script" uid="uid://botvc148ev7vo" path="res://NBodySystem.gd" id="1_auk15"]
+[ext_resource type="Script" uid="uid://hf4krj5hbj84" path="res://Body.gd" id="1_hbvo3"]
+[ext_resource type="Script" uid="uid://dqhs2wwtx5wrl" path="res://game_hud.gd" id="2_3s371"]
+[ext_resource type="Script" uid="uid://l2bjq5fjjldh" path="res://CircularOrbitSpawner.gd" id="2_auk15"]
+[ext_resource type="Script" uid="uid://cgnvipsy1uqsj" path="res://OrbitTrails.gd" id="3_ms4l2"]
+[ext_resource type="Script" uid="uid://1pdu1668rtgp" path="res://FocusCamera.gd" id="4_auk15"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkgeh"]
+bg_color = Color(0, 0, 0, 0.807843)
+
+[sub_resource type="Environment" id="Environment_hp4wh"]
+background_mode = 2
+background_energy_multiplier = 0.0
+ambient_light_source = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_ae0vk"]
+radius = 1.49
+height = 6.941
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp4wh"]
+emission_enabled = true
+emission = Color(1, 0.447059, 0.337255, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_hbvo3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfb7d"]
+
+[node name="SolarSystem" type="Node3D"]
+script = ExtResource("1_auk15")
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_3s371")
+trails_path = NodePath("../OrbitTrails")
+camera_path = NodePath("../Camera3D")
+toggle_button_path = NodePath("Panel/MarginContainer/VBoxContainer/row button/ToggleTrails")
+clear_button_path = NodePath("Panel/MarginContainer/VBoxContainer/row button/ClearTrails")
+slider_path = NodePath("Panel/MarginContainer/VBoxContainer/row slider/SpeedSlider")
+readout_label_path = NodePath("Panel/MarginContainer/VBoxContainer/row slider/Readout")
+lock_button_path = NodePath("Panel/MarginContainer/VBoxContainer/PlanetDropDown/BtnLock")
+target_dropdown_path = NodePath("Panel/MarginContainer/VBoxContainer/PlanetDropDown/TargetSelect")
+frame_mult_slider_path = NodePath("Panel/MarginContainer/VBoxContainer/Frame Distance/Frame Distance")
+frame_mult_readout_path = NodePath("Panel/MarginContainer/VBoxContainer/Frame Distance/Label Frame Distance")
+offset_km_slider_path = NodePath("Panel/MarginContainer/VBoxContainer/Min Surface Offset (km)/Min Surface Offset (km)")
+offset_km_readout_path = NodePath("Panel/MarginContainer/VBoxContainer/Min Surface Offset (km)/Label Min Surface Offset (km)")
+
+[node name="Panel" type="Panel" parent="GameHUD"]
+custom_minimum_size = Vector2(420, 90)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lkgeh")
+
+[node name="MarginContainer" type="MarginContainer" parent="GameHUD/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameHUD/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="row button" type="HBoxContainer" parent="GameHUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ToggleTrails" type="Button" parent="GameHUD/Panel/MarginContainer/VBoxContainer/row button"]
+layout_mode = 2
+text = "Trails: ON"
+
+[node name="ClearTrails" type="Button" parent="GameHUD/Panel/MarginContainer/VBoxContainer/row button"]
+layout_mode = 2
+text = "Clear"
+
+[node name="row slider" type="HBoxContainer" parent="GameHUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="GameHUD/Panel/MarginContainer/VBoxContainer/row slider"]
+layout_mode = 2
+text = "Speed"
+
+[node name="SpeedSlider" type="HSlider" parent="GameHUD/Panel/MarginContainer/VBoxContainer/row slider"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+ticks_on_borders = true
+
+[node name="Readout" type="Label" parent="GameHUD/Panel/MarginContainer/VBoxContainer/row slider"]
+layout_mode = 2
+text = "Speed: 0.100 c (0.000200 AU/s)"
+
+[node name="PlanetDropDown" type="HBoxContainer" parent="GameHUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BtnLock" type="Button" parent="GameHUD/Panel/MarginContainer/VBoxContainer/PlanetDropDown"]
+layout_mode = 2
+
+[node name="TargetSelect" type="OptionButton" parent="GameHUD/Panel/MarginContainer/VBoxContainer/PlanetDropDown"]
+layout_mode = 2
+
+[node name="Frame Distance" type="HBoxContainer" parent="GameHUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label Frame Distance" type="Label" parent="GameHUD/Panel/MarginContainer/VBoxContainer/Frame Distance"]
+layout_mode = 2
+text = "Frame Distance"
+
+[node name="Frame Distance" type="HSlider" parent="GameHUD/Panel/MarginContainer/VBoxContainer/Frame Distance"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Min Surface Offset (km)" type="HBoxContainer" parent="GameHUD/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label Min Surface Offset (km)" type="Label" parent="GameHUD/Panel/MarginContainer/VBoxContainer/Min Surface Offset (km)"]
+layout_mode = 2
+text = "Min Surface Offset (km)"
+
+[node name="Min Surface Offset (km)" type="HSlider" parent="GameHUD/Panel/MarginContainer/VBoxContainer/Min Surface Offset (km)"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spawner" type="Node3D" parent="."]
+script = ExtResource("2_auk15")
+
+[node name="OrbitTrails" type="Node3D" parent="."]
+script = ExtResource("3_ms4l2")
+dot_radius_max_au = 0.012
+camera_path = NodePath("../Camera3D")
+min_step_distance_au = 0.02
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hp4wh")
+
+[node name="Sun" type="Node3D" parent="."]
+script = ExtResource("1_hbvo3")
+is_static = true
+radius_km = 696340.0
+is_star = true
+planet_color = Color(0.888239, 0.519224, 9.62615e-07, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Sun"]
+mesh = SubResource("SphereMesh_ae0vk")
+surface_material_override/0 = SubResource("StandardMaterial3D_hp4wh")
+
+[node name="Earth" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+script = ExtResource("1_hbvo3")
+mass_solar = 3.003e-06
+velocity_au_per_year = Vector3(0, 0, 6.283)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Earth"]
+mesh = SubResource("SphereMesh_hbvo3")
+surface_material_override/0 = SubResource("StandardMaterial3D_tfb7d")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.20841)
+keep_aspect = 0
+current = true
+script = ExtResource("4_auk15")
+move_speed = 0.25
